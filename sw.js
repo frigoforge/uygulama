@@ -1,5 +1,5 @@
 /* İnternet yokken de açılsın diye uygulama dosyalarını cihazda saklar. Dosya değişince SURUM artırılır. */
-const SURUM='ff-3',DOSYA=['./','index.html','firebase.js','bulut.js','ayar.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const SURUM='ff-4',DOSYA=['./','index.html','firebase.js','bulut.js','ayar.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(SURUM).then(c=>c.addAll(DOSYA.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==SURUM&&x!=='yazi').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
